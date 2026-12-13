@@ -4,7 +4,7 @@
 - 만든 사람 : 손진호 (tpjgmjwgddp-dot)
 - 사이트 주소 : https://tpjgmjwgddp-dot.github.io/web-final/
 - 저장소 주소 : https://github.com/tpjgmjwgddp-dot/web-final
-- Velog 글 : [https://velog.io/@내tpjgmjwgddp-dot/](https://velog.io/@sonjinho/series/2026-2-%EC%9B%B9%EA%B0%9C%EB%B0%9C%EA%B8%B0%EC%B4%88](https://velog.io/@sonjinho/series/2026-2-%EC%9B%B9%EA%B0%9C%EB%B0%9C%EA%B8%B0%EC%B4%88)
+- Velog 글 : https://velog.io/@sonjinho/series/2026-2-웹개발기초
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
