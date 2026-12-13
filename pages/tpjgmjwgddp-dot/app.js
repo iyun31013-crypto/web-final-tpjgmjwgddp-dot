@@ -108,6 +108,7 @@ function updateCalorieSummary() {
 	}
 }
 
+// 실시간 음식 영양 목록 30개 불러오기
 async function loadPlusOne() {
 	if (!result) {
 		return;
@@ -121,7 +122,7 @@ async function loadPlusOne() {
 	try {
 		const data = await fetchJSON(buildFoodApiUrl(key, "1/30"));
 		if (data.COOKRCP01 && data.COOKRCP01.RESULT && data.COOKRCP01.RESULT.CODE !== "INFO-000") {
-			throw new Error(data.COOKRCP01.RESULT.MSG || "음식 API 오류");
+			throw new Error(data.COOKRCP01.RESULT.MSG || "레시피 API 오류");
 		}
 		const rows = (data.COOKRCP01 && Array.isArray(data.COOKRCP01.row)) ? data.COOKRCP01.row : [];
 		currentFoods = rows.map(toFood);
@@ -132,6 +133,7 @@ async function loadPlusOne() {
 }
 loadPlusOne();
 
+// 음식 영양 카드 그리기
 function renderCards(list) {
 	if (!result) {
 		return;
@@ -155,7 +157,7 @@ function renderCards(list) {
 		html += `
 			<article class="card" data-id="${escapeHTML(m.id)}">
 				${poster}
-				<span class="badge">${escapeHTML(m.kind || "음식")}</span>
+				<span class="badge">${escapeHTML(m.kind || "레시피")}</span>
 				<h2>${escapeHTML(m.title)}</h2>
 				<p class="year">${escapeHTML(sub)}</p>
 				<p class="kcal">${escapeHTML(kcalText)}</p>
@@ -181,6 +183,7 @@ function renderCards(list) {
 	}
 }
 
+// 검색창에서 Enter를 치면 요청 주소를 바꿔 검색 결과 불러오기
 const searchInput = document.getElementById("searchInput");
 if (searchInput) {
 	searchInput.addEventListener("keydown", async function (e) {
@@ -208,7 +211,7 @@ if (searchInput) {
 						renderCards(currentFoods);
 						return;
 					}
-					throw new Error(data.COOKRCP01.RESULT.MSG || "음식 API 오류");
+					throw new Error(data.COOKRCP01.RESULT.MSG || "레시피 API 오류");
 				}
 				const rows = (data.COOKRCP01 && Array.isArray(data.COOKRCP01.row)) ? data.COOKRCP01.row : [];
 				currentFoods = rows.map(toFood);
@@ -220,6 +223,7 @@ if (searchInput) {
 	});
 }
 
+// 칼로리 정렬 변경 시 카드 다시 그리기
 const kcalSortSelect = document.getElementById("kcalSortSelect");
 if (kcalSortSelect) {
 	kcalSortSelect.addEventListener("change", function () {
@@ -248,6 +252,7 @@ if (result) {
 	});
 }
 
+// 찜 모두 지우기
 const clearLikedBtn = document.getElementById("clearLiked");
 if (clearLikedBtn) {
 	clearLikedBtn.addEventListener("click", function () {
