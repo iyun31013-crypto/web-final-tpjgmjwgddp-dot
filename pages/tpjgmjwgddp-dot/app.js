@@ -3,7 +3,7 @@
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: README.md에 사용 내역 작성 */
 
-// app.js : COOKRCP01 키로 COOKRCP01 영양 정보와 검색·칼로리 정렬·찜 칼로리 계산 기능을 #result에 구성
+// app.js : FOOD_KEY로 COOKRCP01 영양 정보와 검색·칼로리 정렬·찜 칼로리 계산 기능을 #result에 구성
 
 const DAILY_KCAL_LIMIT = 2000;
 
@@ -112,9 +112,9 @@ async function loadPlusOne() {
 	if (!result) {
 		return;
 	}
-	const key = getKey("COOKRCP01");
+	const key = getKey("FOOD_KEY");
 	if (key === "") {
-		setState(result, "error", "이 폴더의 keys.js에 COOKRCP01이 없습니다");
+		setState(result, "error", "이 폴더의 keys.js에 FOOD_KEY가 없습니다");
 		return;
 	}
 	setState(result, "loading", "영양 정보를 불러오는 중입니다.");
@@ -193,9 +193,9 @@ if (searchInput) {
 			if (!result) {
 				return;
 			}
-			const key = getKey("COOKRCP01");
+			const key = getKey("FOOD_KEY");
 			if (key === "") {
-				setState(result, "error", "이 폴더의 keys.js에 COOKRCP01이 없습니다");
+				setState(result, "error", "이 폴더의 keys.js에 FOOD_KEY가 없습니다");
 				return;
 			}
 			setState(result, "loading", "검색 중입니다.");
